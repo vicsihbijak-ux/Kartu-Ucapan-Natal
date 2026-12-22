@@ -1,802 +1,375 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kartu Ucapan Natal LPK - Dari Viktor</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartu Ucapan Natal LPK - Dari Viktor</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0b1d13;color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
+.snowflake{position:fixed;top:-15px;color:#fff;user-select:none;pointer-events:none;z-index:9999;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.confetti{position:fixed;width:10px;height:10px;top:-10px;z-index:9998;pointer-events:none;animation:cFall linear forwards}
+@keyframes cFall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+.music-btn{position:fixed;top:15px;right:15px;z-index:1000;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:2px solid #f8d568;color:#fff;padding:8px 14px;border-radius:30px;cursor:pointer;font-size:13px;font-weight:bold;display:none}
 
-        body {
-            background: #0b1d13;
-            color: #fff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
+/* LAYAR 0: INPUT NAMA PEMILIK PERANGKAT */
+#name-screen{display:flex;min-height:100vh;justify-content:center;align-items:center;padding:20px;background:radial-gradient(circle,#1a472a,#0b1d13)}
+.name-box{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:2px solid #f8d568;border-radius:24px;padding:32px 24px;max-width:400px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.5);z-index:10}
+.name-box h2{color:#f8d568;font-size:23px;margin-bottom:8px}
+.name-box p{font-size:14px;color:#e0e0e0;margin-bottom:20px;line-height:1.5}
+.name-input{width:100%;padding:13px 16px;border-radius:12px;border:2px solid #f8d568;background:rgba(0,0,0,.45);color:#fff;font-size:16px;text-align:center;outline:none;margin-bottom:16px}
+.name-input::placeholder{color:#aaa}
+.btn-start{width:100%;padding:13px;border:none;border-radius:12px;background:#f8d568;color:#111;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 5px 15px rgba(248,213,104,.35);transition:transform .2s}
+.btn-start:active{transform:scale(.97)}
 
-        /* Efek Salju */
-        .snowflake {
-            position: fixed;
-            top: -15px;
-            color: white;
-            user-select: none;
-            pointer-events: none;
-            z-index: 9999;
-            animation: fall linear infinite;
-        }
+/* LAYAR 1: PILIHAN KARTU MERAH / HIJAU */
+#selection-screen{display:none;flex-direction:column;min-height:100vh}
+.top-banner{background:#112a1c;text-align:center;padding:15px 10px;border-bottom:2px solid #d4af37;z-index:10}
+.top-banner h2{color:#f8d568;font-size:19px;margin-bottom:4px}
+.top-banner p{font-size:13px;color:#e0e0e0}
+.split-container{display:flex;flex:1;width:100%}
+.choice-card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 20px;text-align:center;cursor:pointer;transition:all .3s ease}
+.choice-card:hover{flex:1.08}
+.card-red{background:radial-gradient(circle,#c0392b,#781910);border-right:2px solid #f8d568}
+.card-green{background:radial-gradient(circle,#1e8449,#0e4625);border-left:2px solid #f8d568}
+.cartoon-2d{width:130px;height:130px;margin:10px 0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:bounce 2.2s infinite ease-in-out}
+.cartoon-2d-tree{width:100px;height:100px;margin:0 auto 8px auto}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.choice-card h3{font-size:25px;color:#f8d568;margin-bottom:6px;text-shadow:2px 2px 4px rgba(0,0,0,.5)}
+.choice-card span{background:rgba(0,0,0,.35);padding:8px 18px;border-radius:20px;font-size:14px;border:1px solid rgba(255,255,255,.4);margin-top:12px}
 
-        @keyframes fall {
-            to { transform: translateY(105vh) rotate(360deg); }
-        }
+/* MODAL PERINGATAN */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(5px);display:none;justify-content:center;align-items:center;z-index:2000;padding:20px}
+.modal-box{background:#1a2e22;border:2px solid #f8d568;border-radius:20px;padding:25px;max-width:380px;width:100%;text-align:center}
+.modal-box h3{color:#ff6b6b;font-size:22px;margin-bottom:12px}
+.modal-box p{font-size:15px;line-height:1.5;margin-bottom:20px;color:#f0f0f0}
+.modal-buttons{display:flex;gap:10px;justify-content:center}
+.btn{padding:10px 20px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px}
+.btn-cancel{background:#555;color:#fff}
+.btn-confirm{background:#f8d568;color:#111}
 
-        /* Efek Konfeti */
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            top: -10px;
-            z-index: 9998;
-            pointer-events: none;
-            animation: confettiFall linear forwards;
-        }
-
-        @keyframes confettiFall {
-            to {
-                transform: translateY(105vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        /* Tombol Musik Pojok Kanan */
-        .music-btn {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            z-index: 1000;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(8px);
-            border: 2px solid #f8d568;
-            color: #fff;
-            padding: 8px 14px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            display: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        }
-
-        /* TAMPILAN 1: LAYAR PILIHAN (DIBAGI 2) */
-        #selection-screen {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        .top-banner {
-            background: #112a1c;
-            text-align: center;
-            padding: 15px 10px;
-            border-bottom: 2px solid #d4af37;
-            z-index: 10;
-        }
-
-        .top-banner h2 {
-            color: #f8d568;
-            font-size: 20px;
-            margin-bottom: 4px;
-        }
-
-        .top-banner p {
-            font-size: 13px;
-            color: #e0e0e0;
-        }
-
-        .split-container {
-            display: flex;
-            flex: 1;
-            width: 100%;
-        }
-
-        .choice-card {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .choice-card:hover {
-            flex: 1.08;
-        }
-
-        /* Kartu Merah (Cowok) */
-        .card-red {
-            background: radial-gradient(circle, #c0392b, #781910);
-            border-right: 2px solid #f8d568;
-        }
-
-        /* Kartu Hijau (Cewek) */
-        .card-green {
-            background: radial-gradient(circle, #1e8449, #0e4625);
-            border-left: 2px solid #f8d568;
-        }
-
-        /* Ilustrasi 2D Kartun Lucu */
-        .cartoon-2d {
-            width: 135px;
-            height: 135px;
-            margin: 10px 0;
-            filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
-            animation: bounce 2.2s infinite ease-in-out;
-        }
-
-        .cartoon-2d-tree {
-            width: 105px;
-            height: 105px;
-            margin: 0 auto 8px auto;
-            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4));
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .choice-card h3 {
-            font-size: 25px;
-            color: #f8d568;
-            margin-bottom: 6px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .choice-card span {
-            background: rgba(0, 0, 0, 0.35);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-size: 14px;
-            border: 1px solid rgba(255,255,255,0.4);
-            margin-top: 12px;
-        }
-
-        /* MODAL PERINGATAN */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.82);
-            backdrop-filter: blur(5px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            padding: 20px;
-        }
-
-        .modal-box {
-            background: #1a2e22;
-            border: 2px solid #f8d568;
-            border-radius: 20px;
-            padding: 25px;
-            max-width: 380px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        }
-
-        .modal-box h3 {
-            color: #ff6b6b;
-            font-size: 22px;
-            margin-bottom: 12px;
-        }
-
-        .modal-box p {
-            font-size: 15px;
-            line-height: 1.5;
-            margin-bottom: 20px;
-            color: #f0f0f0;
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .btn-cancel {
-            background: #555;
-            color: white;
-        }
-
-        .btn-confirm {
-            background: #f8d568;
-            color: #111;
-        }
-
-        /* TAMPILAN 2: KARTU UCAPAN UTAMA */
-        #greeting-screen {
-            display: none;
-            min-height: 100vh;
-            padding: 45px 15px 30px 15px;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        #greeting-screen.theme-red {
-            background: radial-gradient(circle at top, #b02a1e, #4a0d08);
-        }
-
-        #greeting-screen.theme-green {
-            background: radial-gradient(circle at top, #1b7a43, #082e18);
-        }
-
-        .greeting-card {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(12px);
-            border: 2px solid #f8d568;
-            border-radius: 24px;
-            padding: 28px 20px;
-            max-width: 520px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            position: relative;
-            z-index: 10;
-        }
-
-        .badge-gender {
-            display: inline-block;
-            background: #f8d568;
-            color: #111;
-            font-weight: bold;
-            font-size: 12px;
-            padding: 5px 14px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-
-        .greeting-card h1 {
-            color: #f8d568;
-            font-size: 25px;
-            line-height: 1.3;
-            margin-bottom: 14px;
-            text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
-        }
-
-        .message-body p {
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 14px;
-            color: #f8f9fa;
-        }
-
-        /* INTERAKSI KOTAK KADO KETUK 3X */
-        #gift-tap-area {
-            background: rgba(0, 0, 0, 0.35);
-            border: 2px dashed #f8d568;
-            border-radius: 16px;
-            padding: 20px 15px;
-            margin: 15px 0;
-            cursor: pointer;
-            user-select: none;
-            transition: transform 0.15s ease;
-        }
-
-        #gift-tap-area:active {
-            transform: scale(0.95);
-        }
-
-        .gift-svg-box {
-            width: 90px;
-            height: 90px;
-            margin: 0 auto 8px auto;
-            display: block;
-            animation: wiggle 1.5s infinite ease-in-out;
-        }
-
-        @keyframes wiggle {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-6deg); }
-            75% { transform: rotate(6deg); }
-        }
-
-        .tap-counter-badge {
-            display: inline-block;
-            background: #ff4757;
-            color: #fff;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-top: 6px;
-        }
-
-        /* KONTEN YANG TERBUKA SETELAH KADO DIKETUK 3X */
-        #revealed-content {
-            display: none;
-            animation: fadeInScale 0.5s ease forwards;
-        }
-
-        @keyframes fadeInScale {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        /* Kotak Ayat Alkitab */
-        .bible-verse-box {
-            background: linear-gradient(135deg, rgba(248, 213, 104, 0.22), rgba(255, 255, 255, 0.08));
-            border: 1.5px solid #f8d568;
-            border-radius: 14px;
-            padding: 16px;
-            margin: 15px 0;
-            text-align: center;
-        }
-
-        .bible-verse-box .verse-title {
-            color: #f8d568;
-            font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 6px;
-            letter-spacing: 0.5px;
-        }
-
-        .bible-verse-box .verse-text {
-            font-style: italic;
-            font-size: 14.5px;
-            line-height: 1.6;
-            color: #ffffff;
-        }
-
-        /* Kotak Penjelasan Hadiah Viktor */
-        .gift-box-note {
-            background: rgba(0, 0, 0, 0.35);
-            border-left: 4px solid #f8d568;
-            padding: 14px;
-            border-radius: 10px;
-            margin: 15px 0;
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        /* Tombol Aksi Tambahan (Share / Lapor WA) */
-        .action-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        .btn-wa {
-            background: #25D366;
-            color: #0b1d13;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 13.5px;
-            padding: 11px 16px;
-            border-radius: 12px;
-            display: inline-block;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
-            transition: transform 0.2s;
-        }
-
-        .btn-wa:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-clean-mode {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            color: #fff;
-            font-size: 12.5px;
-            padding: 8px 14px;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-
-        .footer-credits {
-            margin-top: 20px;
-            padding-top: 14px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.35);
-        }
-
-        .footer-credits .main-credit {
-            font-size: 13px;
-            color: #e0e0e0;
-            margin-bottom: 5px;
-        }
-
-        .footer-credits .sub-credit {
-            font-size: 11.5px;
-            color: #ffd966;
-            font-style: italic;
-        }
-
-        /* Mode Bersih untuk Screenshot Story */
-        body.clean-screenshot .music-btn,
-        body.clean-screenshot .action-buttons {
-            display: none !important;
-        }
-
-        /* Responsif untuk layar HP */
-        @media (max-width: 650px) {
-            .split-container {
-                flex-direction: column;
-            }
-            .card-red {
-                border-right: none;
-                border-bottom: 2px solid #f8d568;
-            }
-            .card-green {
-                border-left: none;
-                border-top: 2px solid #f8d568;
-            }
-            .cartoon-2d {
-                width: 110px;
-                height: 110px;
-            }
-        }
-    </style>
+/* LAYAR 2: KARTU UCAPAN UTAMA */
+#greeting-screen{display:none;min-height:100vh;padding:45px 15px 30px 15px;justify-content:center;align-items:center;flex-direction:column}
+#greeting-screen.theme-red{background:radial-gradient(circle at top,#b02a1e,#4a0d08)}
+#greeting-screen.theme-green{background:radial-gradient(circle at top,#1b7a43,#082e18)}
+.greeting-card{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:2px solid #f8d568;border-radius:24px;padding:28px 20px;max-width:520px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.5);z-index:10}
+.badge-gender{display:inline-block;background:#f8d568;color:#111;font-weight:bold;font-size:12px;padding:5px 14px;border-radius:12px;margin-bottom:12px}
+.greeting-card h1{color:#f8d568;font-size:24px;line-height:1.35;margin-bottom:14px}
+.message-body p{font-size:15px;line-height:1.65;margin-bottom:14px;color:#f8f9fa}
+#gift-tap-area{background:rgba(0,0,0,.35);border:2px dashed #f8d568;border-radius:16px;padding:20px 15px;margin:15px 0;cursor:pointer;user-select:none}
+.gift-svg-box{width:85px;height:85px;margin:0 auto 8px auto;display:block;animation:wiggle 1.5s infinite ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.tap-counter-badge{display:inline-block;background:#ff4757;color:#fff;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:20px;margin-top:6px}
+#revealed-content{display:none}
+.bible-verse-box{background:rgba(248,213,104,.18);border:1.5px solid #f8d568;border-radius:14px;padding:16px;margin:15px 0}
+.verse-title{color:#f8d568;font-weight:bold;font-size:14px;margin-bottom:6px}
+.verse-text{font-style:italic;font-size:14.5px;line-height:1.6}
+.gift-box-note{background:rgba(0,0,0,.35);border-left:4px solid #f8d568;padding:14px;border-radius:10px;margin:15px 0;text-align:left;font-size:14px;line-height:1.65}
+.action-buttons{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btn-wa{background:#25D366;color:#0b1d13;text-decoration:none;font-weight:bold;font-size:13.5px;padding:11px 16px;border-radius:12px;display:inline-block}
+.btn-clean-mode{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:10px;cursor:pointer}
+.footer-credits{margin-top:20px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.35);user-select:none;cursor:pointer}
+.main-credit{font-size:13px;color:#e0e0e0;margin-bottom:5px}
+.sub-credit{font-size:11.5px;color:#ffd966;font-style:italic}
+body.clean-screenshot .music-btn,body.clean-screenshot .action-buttons{display:none!important}
+@media(max-width:650px){.split-container{flex-direction:column}.card-red{border-right:none;border-bottom:2px solid #f8d568}.card-green{border-left:none;border-top:2px solid #f8d568}.cartoon-2d{width:110px;height:110px}}
+</style>
 </head>
 <body>
 
-    <!-- AUDIO FILE PUNYA ANDA (Pastikan file lagu.mp3 ada di folder GitHub yang sama) -->
-    <audio id="custom-jingle" src="lagu.mp3" loop preload="auto"></audio>
+<audio id="custom-jingle" src="lagu.mp3" loop preload="auto"></audio>
+<button id="music-toggle" class="music-btn" onclick="toggleMusic()">🔊 Musik Natal: ON</button>
 
-    <!-- Tombol Kontrol Musik -->
-    <button id="music-toggle" class="music-btn" onclick="toggleMusic()">🔊 Musik Natal: ON</button>
+<!-- LAYAR 0: INPUT NAMA PEMILIK PERANGKAT -->
+<div id="name-screen">
+    <div class="name-box">
+        <div style="font-size:48px;margin-bottom:10px">🎄🎁🎅</div>
+        <h2>Halo! Siapa Namamu?</h2>
+        <p>Masukkan nama panggilanmu dulu ya sebelum membuka kartu ucapan Natal spesial dari Viktor:</p>
+        <input type="text" id="user-name-input" class="name-input" placeholder="Ketik namamu di sini..." maxlength="25" autocomplete="off">
+        <button class="btn-start" onclick="saveNameAndNext()">Lanjut Pilih Kartu ➡️</button>
+    </div>
+</div>
 
-    <!-- TAMPILAN 1: LAYAR PEMILIHAN -->
-    <div id="selection-screen">
-        <div class="top-banner">
-            <h2>🎄 Spesial Natal & Tahun Baru 🎅</h2>
-            <p>Silakan pilih kartu sesuai kategori Anda di bawah ini:</p>
+<!-- LAYAR 1: PILIHAN KARTU MERAH / HIJAU -->
+<div id="selection-screen">
+    <div class="top-banner">
+        <h2>🎄 Hai <span class="user-name-text">Teman</span>! Spesial Natal & Tahun Baru 🎅</h2>
+        <p>Silakan pilih kartu sesuai kategori <span class="user-name-text">kamu</span> di bawah ini:</p>
+    </div>
+    <div class="split-container">
+        <div class="choice-card card-red" onclick="confirmChoice('cowok')">
+            <svg class="cartoon-2d" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" fill-opacity=".15"/><path d="M55 82 C60 25, 135 20, 155 68 C135 55, 80 65, 55 82 Z" fill="#ff2e2e" stroke="#222" stroke-width="4"/><circle cx="160" cy="70" r="14" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="100" cy="105" r="42" fill="#ffd1b3" stroke="#222" stroke-width="4"/><rect x="50" y="72" width="100" height="22" rx="11" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="85" cy="103" r="4.5" fill="#222"/><circle cx="115" cy="103" r="4.5" fill="#222"/><circle cx="100" cy="112" r="7" fill="#ff5252" stroke="#222" stroke-width="3"/><path d="M56 112 C52 162, 148 162, 144 112 C130 124, 70 124, 56 112 Z" fill="#fff" stroke="#222" stroke-width="4"/></svg>
+            <h3>KARTU MERAH</h3><p>Khusus Cowok</p><span>Klik untuk membuka 🎁</span>
         </div>
-
-        <div class="split-container">
-            <!-- Kartu Merah untuk Cowok -->
-            <div class="choice-card card-red" onclick="confirmChoice('cowok')">
-                <svg class="cartoon-2d" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="100" cy="100" r="92" fill="#ffffff" fill-opacity="0.15"/>
-                    <path d="M55 82 C60 25, 135 20, 155 68 C135 55, 80 65, 55 82 Z" fill="#ff2e2e" stroke="#222" stroke-width="4"/>
-                    <circle cx="160" cy="70" r="14" fill="#ffffff" stroke="#222" stroke-width="4"/>
-                    <circle cx="100" cy="105" r="42" fill="#ffd1b3" stroke="#222" stroke-width="4"/>
-                    <rect x="50" y="72" width="100" height="22" rx="11" fill="#ffffff" stroke="#222" stroke-width="4"/>
-                    <circle cx="85" cy="103" r="4.5" fill="#222"/>
-                    <circle cx="115" cy="103" r="4.5" fill="#222"/>
-                    <circle cx="75" cy="112" r="6" fill="#ff8a8a" opacity="0.7"/>
-                    <circle cx="125" cy="112" r="6" fill="#ff8a8a" opacity="0.7"/>
-                    <circle cx="100" cy="112" r="7" fill="#ff5252" stroke="#222" stroke-width="3"/>
-                    <path d="M56 112 C52 162, 148 162, 144 112 C130 124, 70 124, 56 112 Z" fill="#ffffff" stroke="#222" stroke-width="4"/>
-                    <path d="M74 120 Q100 112 100 122 Q100 112 126 120 Q114 132 100 124 Q86 132 74 120 Z" fill="#f7f7f7" stroke="#222" stroke-width="3"/>
-                </svg>
-                <h3>KARTU MERAH</h3>
-                <p>Khusus Cowok</p>
-                <span>Klik untuk membuka 🎁</span>
-            </div>
-
-            <!-- Kartu Hijau untuk Cewek -->
-            <div class="choice-card card-green" onclick="confirmChoice('cewek')">
-                <svg class="cartoon-2d" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="100" cy="100" r="92" fill="#ffffff" fill-opacity="0.15"/>
-                    <circle cx="56" cy="125" r="14" fill="#6d4c41" stroke="#222" stroke-width="4"/>
-                    <circle cx="144" cy="125" r="14" fill="#6d4c41" stroke="#222" stroke-width="4"/>
-                    <path d="M58 80 C65 25, 135 25, 142 80 Z" fill="#ff2e2e" stroke="#222" stroke-width="4"/>
-                    <circle cx="100" cy="24" r="13" fill="#ffffff" stroke="#222" stroke-width="4"/>
-                    <circle cx="100" cy="110" r="42" fill="#ffd8be" stroke="#222" stroke-width="4"/>
-                    <path d="M60 95 Q80 110 100 92 Q120 110 140 95" fill="none" stroke="#6d4c41" stroke-width="10" stroke-linecap="round"/>
-                    <rect x="52" y="72" width="96" height="20" rx="10" fill="#ffffff" stroke="#222" stroke-width="4"/>
-                    <circle cx="136" cy="82" r="7" fill="#2ecc71" stroke="#222" stroke-width="3"/>
-                    <circle cx="84" cy="112" r="4.5" fill="#222"/>
-                    <circle cx="116" cy="112" r="4.5" fill="#222"/>
-                    <circle cx="74" cy="121" r="6" fill="#ff8a8a" opacity="0.75"/>
-                    <circle cx="126" cy="121" r="6" fill="#ff8a8a" opacity="0.75"/>
-                    <path d="M90 126 Q100 136 110 126" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>
-                <h3>KARTU HIJAU</h3>
-                <p>Khusus Cewek</p>
-                <span>Klik untuk membuka 🎁</span>
-            </div>
+        <div class="choice-card card-green" onclick="confirmChoice('cewek')">
+            <svg class="cartoon-2d" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" fill-opacity=".15"/><circle cx="56" cy="125" r="14" fill="#6d4c41" stroke="#222" stroke-width="4"/><circle cx="144" cy="125" r="14" fill="#6d4c41" stroke="#222" stroke-width="4"/><path d="M58 80 C65 25, 135 25, 142 80 Z" fill="#ff2e2e" stroke="#222" stroke-width="4"/><circle cx="100" cy="24" r="13" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="100" cy="110" r="42" fill="#ffd8be" stroke="#222" stroke-width="4"/><rect x="52" y="72" width="96" height="20" rx="10" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="84" cy="112" r="4.5" fill="#222"/><circle cx="116" cy="112" r="4.5" fill="#222"/><path d="M90 126 Q100 136 110 126" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <h3>KARTU HIJAU</h3><p>Khusus Cewek</p><span>Klik untuk membuka 🎁</span>
         </div>
     </div>
+</div>
 
-    <!-- MODAL PERINGATAN -->
-    <div id="warning-modal" class="modal-overlay">
-        <div class="modal-box">
-            <h3>⚠️ Peringatan Penting!</h3>
-            <p id="warning-text">
-                Apakah Anda yakin memilih kartu ini? <br><br>
-                <b>Pilihan tidak dapat diganti lagi</b> setelah dibuka di perangkat ini!
+<!-- MODAL PERINGATAN -->
+<div id="warning-modal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>⚠️ Peringatan Penting!</h3>
+        <p id="warning-text"></p>
+        <div class="modal-buttons">
+            <button class="btn btn-cancel" onclick="closeModal()">Batal</button>
+            <button class="btn btn-confirm" onclick="proceedChoice()">Ya, Buka Kartu!</button>
+        </div>
+    </div>
+</div>
+
+<!-- LAYAR 2: KARTU UCAPAN SETELAH DIPILIH -->
+<div id="greeting-screen" onclick="exitCleanMode(event)">
+    <div class="greeting-card">
+        <svg class="cartoon-2d-tree" viewBox="0 0 200 200"><rect x="85" y="150" width="30" height="32" rx="4" fill="#795548" stroke="#222" stroke-width="4"/><polygon points="100,85 32,155 168,155" fill="#2ecc71" stroke="#222" stroke-width="4"/><polygon points="100,55 46,118 154,118" fill="#27ae60" stroke="#222" stroke-width="4"/><polygon points="100,28 62,80 138,80" fill="#2ecc71" stroke="#222" stroke-width="4"/><polygon points="100,8 106,22 121,23 109,32 113,47 100,38 87,47 91,32 79,23 94,22" fill="#f8d568" stroke="#222" stroke-width="3"/></svg>
+        <div id="gender-label" class="badge-gender">Kartu Spesial</div>
+        
+        <h1>Hai <span class="user-name-text">Teman</span>, Selamat Merayakan Natal & Tahun Baru yah! 🎄✨</h1>
+        
+        <div class="message-body">
+            <p>
+                Selamat buat <b><span class="user-name-text">kamu</span></b> yang sudah mengikuti <b>Ibadah Natal LPK</b> dengan penuh sukacita, dan selamat juga <b><span class="user-name-text">kamu</span></b> sudah menerima hadiah spesial ini! 🎉
             </p>
-            <div class="modal-buttons">
-                <button class="btn btn-cancel" onclick="closeModal()">Batal</button>
-                <button class="btn btn-confirm" onclick="proceedChoice()">Ya, Buka Kartu!</button>
+        </div>
+
+        <div id="gift-tap-area" onclick="tapGiftBox()">
+            <svg class="gift-svg-box" viewBox="0 0 120 120"><rect x="20" y="45" width="80" height="60" rx="6" fill="#ff4757" stroke="#222" stroke-width="4"/><rect x="15" y="32" width="90" height="16" rx="4" fill="#ff6b81" stroke="#222" stroke-width="4"/><rect x="52" y="32" width="16" height="73" fill="#f8d568" stroke="#222" stroke-width="3"/></svg>
+            <p style="font-size:14px;font-weight:bold;color:#f8d568">Ketuk Kotak Kado <span class="user-name-text">Kamu</span> untuk Membuka Segel!</p>
+            <span id="tap-status" class="tap-counter-badge">Ketuk 3x lagi 👇</span>
+        </div>
+
+        <div id="revealed-content">
+            <div class="bible-verse-box">
+                <div id="verse-ref" class="verse-title"></div>
+                <div id="verse-content" class="verse-text"></div>
+            </div>
+
+            <div class="gift-box-note">
+                🎁 <b>Catatan Hadiah untuk <span class="user-name-text">Kamu</span>:</b><br>
+                Ini hadiah yang dipilih langsung oleh <b>Viktor</b> buat <b><span class="user-name-text">kamu</span></b>. Karena pembagiannya masih sistem <i>random</i> (acak) dan belum diketahui siapa yang bakal menerimanya, jadi hadiah ini sengaja dipilih agar siapapun yang dapat—termasuk <b><span class="user-name-text">kamu</span></b>—tetap bisa memakainya. Tidak mahal, tapi lumayan berguna buat <b><span class="user-name-text">kamu</span></b>! 😊
+            </div>
+
+            <div class="action-buttons">
+                <a id="wa-report-link" class="btn-wa" href="#" target="_blank">📲 Lapor ke Viktor Kalau Kado <span class="user-name-text">Kamu</span> Sudah Diterima</a>
+                <button class="btn-clean-mode" onclick="enterCleanMode(event)">📸 Mode Bersih (Untuk Screenshot Story)</button>
             </div>
         </div>
-    </div>
 
-    <!-- TAMPILAN 2: KARTU UCAPAN SETELAH DIPILIH -->
-    <div id="greeting-screen" onclick="exitCleanMode(event)">
-        <div class="greeting-card">
-            <!-- Gambar 2D Pohon Natal Kartun -->
-            <svg class="cartoon-2d-tree" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <rect x="85" y="150" width="30" height="32" rx="4" fill="#795548" stroke="#222" stroke-width="4"/>
-                <polygon points="100,85 32,155 168,155" fill="#2ecc71" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
-                <polygon points="100,55 46,118 154,118" fill="#27ae60" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
-                <polygon points="100,28 62,80 138,80" fill="#2ecc71" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
-                <polygon points="100,8 106,22 121,23 109,32 113,47 100,38 87,47 91,32 79,23 94,22" fill="#f8d568" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-                <circle cx="80" cy="105" r="7" fill="#ff4757" stroke="#222" stroke-width="2.5"/>
-                <circle cx="122" cy="102" r="7" fill="#f8d568" stroke="#222" stroke-width="2.5"/>
-                <circle cx="68" cy="140" r="8" fill="#3498db" stroke="#222" stroke-width="2.5"/>
-                <circle cx="102" cy="135" r="8" fill="#ff4757" stroke="#222" stroke-width="2.5"/>
-                <circle cx="134" cy="142" r="8" fill="#f8d568" stroke="#222" stroke-width="2.5"/>
-                <rect x="42" y="160" width="28" height="22" rx="3" fill="#ff4757" stroke="#222" stroke-width="3"/>
-                <line x1="56" y1="160" x2="56" y2="182" stroke="#f8d568" stroke-width="4"/>
-                <rect x="130" y="162" width="26" height="20" rx="3" fill="#3498db" stroke="#222" stroke-width="3"/>
-                <line x1="143" y1="162" x2="143" y2="182" stroke="#ffffff" stroke-width="4"/>
-            </svg>
-
-            <div id="gender-label" class="badge-gender">Kartu Spesial</div>
-            
-            <h1>Selamat Hari Natal & Tahun Baru!</h1>
-
-            <div class="message-body">
-                <p>
-                    Selamat sudah mengikuti <b>Ibadah Natal LPK</b> dengan penuh sukacita, dan selamat juga sudah menerima hadiah spesial ini! 🎉
-                </p>
-            </div>
-
-            <!-- FITUR INTERAKTIF: KETUK KOTAK KADO 3X UNTUK MEMBUKA ISI -->
-            <div id="gift-tap-area" onclick="tapGiftBox()">
-                <svg class="gift-svg-box" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="20" y="45" width="80" height="60" rx="6" fill="#ff4757" stroke="#222" stroke-width="4"/>
-                    <rect x="15" y="32" width="90" height="16" rx="4" fill="#ff6b81" stroke="#222" stroke-width="4"/>
-                    <rect x="52" y="32" width="16" height="73" fill="#f8d568" stroke="#222" stroke-width="3"/>
-                    <path d="M60 32 C40 10, 25 25, 52 32 Z" fill="#f8d568" stroke="#222" stroke-width="3"/>
-                    <path d="M60 32 C80 10, 95 25, 68 32 Z" fill="#f8d568" stroke="#222" stroke-width="3"/>
-                </svg>
-                <p style="font-size: 14px; font-weight: bold; color: #f8d568;">Ketuk Kotak Kado untuk Membuka Segel!</p>
-                <span id="tap-status" class="tap-counter-badge">Ketuk 3x lagi 👇</span>
-            </div>
-
-            <!-- ISI RAHASIA YANG MUNCUL SETELAH KADO DIBUKA -->
-            <div id="revealed-content">
-                <!-- Ayat Alkitab Khusus Cowok / Cewek -->
-                <div class="bible-verse-box">
-                    <div id="verse-ref" class="verse-title">📖 Ayat Spesial Untukmu</div>
-                    <div id="verse-content" class="verse-text"></div>
-                </div>
-
-                <!-- Penjelasan Hadiah Viktor -->
-                <div class="gift-box-note">
-                    🎁 <b>Catatan Hadiah:</b><br>
-                    Hadiah ini dipilih langsung oleh <b>Viktor</b>. Karena pembagiannya masih sistem <i>random</i> (acak) dan belum diketahui siapa yang bakal menerimanya, jadi hadiah ini sengaja dipilih agar siapapun yang dapat tetap bisa memakainya—tidak mahal, tapi lumayan berguna! 😊
-                </div>
-
-                <!-- Tombol Lapor WA & Mode Screenshot -->
-                <div class="action-buttons">
-                    <a id="wa-report-link" class="btn-wa" href="#" target="_blank">📲 Lapor ke Viktor Kalau Kadonya Sudah Diterima</a>
-                    <button class="btn-clean-mode" onclick="enterCleanMode(event)">📸 Mode Bersih (Untuk Screenshot Story)</button>
-                </div>
-            </div>
-
-            <div class="footer-credits">
-                <p class="main-credit">Situs web ini dibuat khusus untuk ucapan selamat.</p>
-                <p class="sub-credit">...dan sedikit untuk memamerkan skill Viktor 😂😭😭🙏</p>
-            </div>
+        <div class="footer-credits" onclick="secretAdminReset(event)">
+            <p class="main-credit">Situs web ini dibuat khusus untuk ucapan selamat bagi <span class="user-name-text">kamu</span>.</p>
+            <p class="sub-credit">...dan sedikit untuk memamerkan skill Viktor 😂😭😭🙏</p>
         </div>
     </div>
+</div>
 
-    <script>
-        // GANTI NOMOR WA VIKTOR DI SINI (Awali dengan 62, tanpa tanda + atau 0 di depan. Contoh: 6281234567890)
-        // Jika dibiarkan kosong "", tombol akan membuka daftar kontak WA untuk memilih nama Viktor secara manual.
-        const VIKTOR_WA_NUMBER = "";
+<script>
+const VIKTOR_WA_NUMBER = "";
+const KEY_N = 'viktor_natal_lpk_name_v3';
+const KEY_G = 'viktor_natal_lpk_gender_v3';
+const KEY_U = 'viktor_natal_lpk_unboxed_v3';
 
-        const STORAGE_KEY_GENDER = 'viktor_natal_lpk_gender_final';
-        const STORAGE_KEY_UNBOXED = 'viktor_natal_lpk_unboxed_final';
-        let pendingChoice = null;
-        let tapCount = 0;
-        const audioEl = document.getElementById('custom-jingle');
-        let isPlaying = false;
+let userName = "";
+let pendingChoice = null, tapCount = 0, adminTap = 0, adminTimer = null, isPlaying = false;
+const audioEl = document.getElementById('custom-jingle');
 
-        // Data Ayat Alkitab per Gender
-        const bibleVerses = {
-            cowok: {
-                ref: "📖 1 Korintus 16:13-14 (Spesial Untukmu)",
-                text: "“Berjaga-jagalah! Berdirilah dengan teguh dalam iman! Bersikaplah sebagai laki-laki! Dan tetap kuat! Lakukanlah segala pekerjaanmu dalam kasih!”"
-            },
-            cewek: {
-                ref: "📖 Amsal 31:25-26 (Spesial Untukmu)",
-                text: "“Pakaiannya adalah kekuatan dan kemuliaan, ia tertawa tentang hari depan; ia membuka mulutnya dengan hikmat, pengajaran yang lemah lembut ada di lidahnya.”"
-            }
-        };
+const verses = {
+    cowok: {
+        ref: "📖 1 Korintus 16:13-14 (Ayat Spesial Buat Kamu)",
+        text: "“Berjaga-jagalah! Berdirilah dengan teguh dalam iman! Bersikaplah sebagai laki-laki! Dan tetap kuat! Lakukanlah segala pekerjaanmu dalam kasih!”"
+    },
+    cewek: {
+        ref: "📖 Amsal 31:25-26 (Ayat Spesial Buat Kamu)",
+        text: "“Pakaiannya adalah kekuatan dan kemuliaan, ia tertawa tentang hari depan; ia membuka mulutnya dengan hikmat, pengajaran yang lemah lembut ada di lidahnya.”"
+    }
+};
 
-        // Cek apakah perangkat ini sudah pernah memilih sebelumnya
-        window.onload = function() {
-            const savedChoice = localStorage.getItem(STORAGE_KEY_GENDER);
-            if (savedChoice === 'cowok' || savedChoice === 'cewek') {
-                showGreeting(savedChoice, false);
-            }
-        };
+function applyUserNameToDOM(name) {
+    const spans = document.querySelectorAll('.user-name-text');
+    spans.forEach(el => {
+        el.textContent = name;
+    });
+}
 
-        // Tampilkan Pop-up Peringatan
-        function confirmChoice(gender) {
-            pendingChoice = gender;
-            const cardName = gender === 'cowok' ? 'KARTU MERAH (Cowok)' : 'KARTU HIJAU (Cewek)';
-            document.getElementById('warning-text').innerHTML = 
-                `Anda memilih <b>${cardName}</b>.<br><br>⚠️ <b>Peringatan:</b> Setelah dibuka, pilihan ini <b>tidak bisa diganti lagi</b> di perangkat Anda. Lanjutkan?`;
-            document.getElementById('warning-modal').style.display = 'flex';
+window.onload = function() {
+    const savedName = localStorage.getItem(KEY_N);
+    const savedGender = localStorage.getItem(KEY_G);
+
+    if (savedName) {
+        userName = savedName;
+        applyUserNameToDOM(userName);
+
+        if (savedGender === 'cowok' || savedGender === 'cewek') {
+            document.getElementById('name-screen').style.display = 'none';
+            showGreeting(savedGender, false);
+        } else {
+            document.getElementById('name-screen').style.display = 'none';
+            document.getElementById('selection-screen').style.display = 'flex';
         }
+    }
+};
 
-        function closeModal() {
-            document.getElementById('warning-modal').style.display = 'none';
-            pendingChoice = null;
-        }
+function saveNameAndNext() {
+    const inputEl = document.getElementById('user-name-input');
+    const rawName = inputEl.value.trim();
+    if (!rawName) {
+        alert("Isi nama panggilanmu dulu ya sebelum lanjut! 😊");
+        inputEl.focus();
+        return;
+    }
+    userName = rawName.replace(/\w/g, l => l.toUpperCase());
+    localStorage.setItem(KEY_N, userName);
+    applyUserNameToDOM(userName);
 
-        // Simpan Pilihan & Masuk ke Kartu Ucapan
-        function proceedChoice() {
-            if (!pendingChoice) return;
-            localStorage.setItem(STORAGE_KEY_GENDER, pendingChoice);
-            document.getElementById('warning-modal').style.display = 'none';
-            showGreeting(pendingChoice, true);
-        }
+    document.getElementById('name-screen').style.display = 'none';
+    document.getElementById('selection-screen').style.display = 'flex';
+}
 
-        function showGreeting(gender, playAudioNow) {
-            document.getElementById('selection-screen').style.display = 'none';
-            const greetingScreen = document.getElementById('greeting-screen');
-            const genderLabel = document.getElementById('gender-label');
+function confirmChoice(g) {
+    pendingChoice = g;
+    const n = g === 'cowok' ? 'KARTU MERAH (Cowok)' : 'KARTU HIJAU (Cewek)';
+    document.getElementById('warning-text').innerHTML = `Halo <b>${userName}</b>, kamu memilih <b>${n}</b>.<br><br>⚠️ <b>Peringatan:</b> Setelah dibuka, pilihan ini <b>tidak bisa diganti lagi</b> di perangkat ${userName}. Lanjutkan?`;
+    document.getElementById('warning-modal').style.display = 'flex';
+}
 
-            greetingScreen.style.display = 'flex';
-            document.getElementById('music-toggle').style.display = 'block';
+function closeModal() {
+    document.getElementById('warning-modal').style.display = 'none';
+    pendingChoice = null;
+}
 
-            // Set tema warna & ayat Alkitab sesuai gender
-            if (gender === 'cowok') {
-                greetingScreen.classList.add('theme-red');
-                genderLabel.textContent = '🎅 Kartu Merah • Spesial Cowok';
-                document.getElementById('verse-ref').textContent = bibleVerses.cowok.ref;
-                document.getElementById('verse-content').textContent = bibleVerses.cowok.text;
-            } else {
-                greetingScreen.classList.add('theme-green');
-                genderLabel.textContent = '🤶 Kartu Hijau • Spesial Cewek';
-                document.getElementById('verse-ref').textContent = bibleVerses.cewek.ref;
-                document.getElementById('verse-content').textContent = bibleVerses.cewek.text;
-            }
+function proceedChoice() {
+    if (!pendingChoice) return;
+    localStorage.setItem(KEY_G, pendingChoice);
+    document.getElementById('warning-modal').style.display = 'none';
+    showGreeting(pendingChoice, true);
+}
 
-            // Siapkan link lapor WA
-            const cardLabelText = gender === 'cowok' ? 'Kartu Merah (Cowok)' : 'Kartu Hijau (Cewek)';
-            const waText = encodeURIComponent(`Halo Viktor! Saya sudah scan QR kartu Natal LPK-nya (${cardLabelText}) dan dapat kadonya. Terima kasih banyak ya, Selamat Natal & Tahun Baru! 🎄🎁`);
-            const waUrl = VIKTOR_WA_NUMBER 
-                ? `https://wa.me/${VIKTOR_WA_NUMBER}?text=${waText}` 
-                : `https://api.whatsapp.com/send?text=${waText}`;
-            document.getElementById('wa-report-link').href = waUrl;
+function showGreeting(g, playNow) {
+    document.getElementById('name-screen').style.display = 'none';
+    document.getElementById('selection-screen').style.display = 'none';
+    const gs = document.getElementById('greeting-screen'), gl = document.getElementById('gender-label');
+    gs.style.display = 'flex';
+    document.getElementById('music-toggle').style.display = 'block';
+    gs.classList.remove('theme-red', 'theme-green');
 
-            // Cek apakah kotak kado sudah pernah dibuka sebelumnya di perangkat ini
-            if (localStorage.getItem(STORAGE_KEY_UNBOXED) === 'true') {
-                document.getElementById('gift-tap-area').style.display = 'none';
-                document.getElementById('revealed-content').style.display = 'block';
-            }
+    if (g === 'cowok') {
+        gs.classList.add('theme-red');
+        gl.textContent = `🎅 Kartu Merah • Spesial ${userName}`;
+        document.getElementById('verse-ref').textContent = `📖 1 Korintus 16:13-14 (Spesial Buat ${userName})`;
+        document.getElementById('verse-content').textContent = verses.cowok.text;
+    } else {
+        gs.classList.add('theme-green');
+        gl.textContent = `🤶 Kartu Hijau • Spesial ${userName}`;
+        document.getElementById('verse-ref').textContent = `📖 Amsal 31:25-26 (Spesial Buat ${userName})`;
+        document.getElementById('verse-content').textContent = verses.cewek.text;
+    }
 
-            if (playAudioNow) {
-                playCustomAudio();
-            } else {
-                isPlaying = false;
-                document.getElementById('music-toggle').textContent = '🔇 Putar Musik Natal';
-                document.body.addEventListener('click', function autoResume() {
-                    if (!isPlaying) playCustomAudio();
-                    document.body.removeEventListener('click', autoResume);
-                }, { once: true });
-            }
-        }
+    const lbl = g === 'cowok' ? 'Kartu Merah (Cowok)' : 'Kartu Hijau (Cewek)';
+    const txt = encodeURIComponent(`Halo Viktor! Saya ${userName}, sudah scan QR kartu Natal LPK-nya (${lbl}) dan dapat kadonya. Terima kasih banyak ya, Selamat Natal & Tahun Baru! 🎄🎁`);
+    document.getElementById('wa-report-link').href = VIKTOR_WA_NUMBER ? `https://wa.me/${VIKTOR_WA_NUMBER}?text=${txt}` : `https://api.whatsapp.com/send?text=${txt}`;
 
-        // Interaksi Ketuk Kotak Kado 3x
-        function tapGiftBox() {
-            tapCount++;
-            const remaining = 3 - tapCount;
-            const statusBadge = document.getElementById('tap-status');
+    if (localStorage.getItem(KEY_U) === 'true') {
+        document.getElementById('gift-tap-area').style.display = 'none';
+        document.getElementById('revealed-content').style.display = 'block';
+    }
 
-            if (remaining > 0) {
-                statusBadge.textContent = `Ketuk ${remaining}x lagi 👇`;
-            } else {
-                localStorage.setItem(STORAGE_KEY_UNBOXED, 'true');
-                document.getElementById('gift-tap-area').style.display = 'none';
-                document.getElementById('revealed-content').style.display = 'block';
-                launchConfetti();
-            }
-        }
+    if (playNow) playCustomAudio();
+    else {
+        isPlaying = false;
+        document.getElementById('music-toggle').textContent = '🔇 Putar Musik Natal';
+        document.body.addEventListener('click', function r() {
+            if (!isPlaying) playCustomAudio();
+            document.body.removeEventListener('click', r);
+        }, { once: true });
+    }
+}
 
-        // Efek Konfeti saat Kado Terbuka
-        function launchConfetti() {
-            const colors = ['#f8d568', '#ff4757', '#2ecc71', '#ffffff', '#3498db'];
-            for (let i = 0; i < 65; i++) {
-                const conf = document.createElement('div');
-                conf.classList.add('confetti');
-                conf.style.left = Math.random() * 100 + 'vw';
-                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                conf.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
-                conf.style.width = (Math.random() * 8 + 6) + 'px';
-                conf.style.height = (Math.random() * 8 + 6) + 'px';
-                document.body.appendChild(conf);
-                setTimeout(() => conf.remove(), 3600);
-            }
-        }
+function secretAdminReset(e) {
+    e.stopPropagation();
+    adminTap++;
+    clearTimeout(adminTimer);
+    if (adminTap >= 5) {
+        localStorage.removeItem(KEY_N);
+        localStorage.removeItem(KEY_G);
+        localStorage.removeItem(KEY_U);
+        adminTap = 0;
+        alert("🔓 Mode Admin Viktor Aktif! Nama dan pilihan kartu di perangkat ini berhasil di-reset.");
+        location.reload();
+    } else {
+        adminTimer = setTimeout(() => { adminTap = 0; }, 2000);
+    }
+}
 
-        // Mode Bersih untuk Screenshot
-        function enterCleanMode(e) {
-            e.stopPropagation();
-            document.body.classList.add('clean-screenshot');
-            alert("Tombol disembunyikan agar rapi untuk di-screenshot! Ketuk layar di mana saja untuk memunculkan tombol kembali.");
-        }
+function tapGiftBox() {
+    tapCount++;
+    const r = 3 - tapCount;
+    if (r > 0) document.getElementById('tap-status').textContent = `Ketuk ${r}x lagi 👇`;
+    else {
+        localStorage.setItem(KEY_U, 'true');
+        document.getElementById('gift-tap-area').style.display = 'none';
+        document.getElementById('revealed-content').style.display = 'block';
+        launchConfetti();
+    }
+}
 
-        function exitCleanMode(e) {
-            if (document.body.classList.contains('clean-screenshot')) {
-                document.body.classList.remove('clean-screenshot');
-            }
-        }
+function launchConfetti() {
+    const c = ['#f8d568', '#ff4757', '#2ecc71', '#fff', '#3498db'];
+    for (let i = 0; i < 60; i++) {
+        const d = document.createElement('div');
+        d.className = 'confetti';
+        d.style.left = Math.random() * 100 + 'vw';
+        d.style.backgroundColor = c[Math.floor(Math.random() * c.length)];
+        d.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 3600);
+    }
+}
 
-        // Kontrol Musik Custom
-        function playCustomAudio() {
-            audioEl.play().then(() => {
-                isPlaying = true;
-                document.getElementById('music-toggle').textContent = '🔊 Musik Natal: ON';
-            }).catch(() => {
-                isPlaying = false;
-                document.getElementById('music-toggle').textContent = '🔇 Putar Musik Natal';
-            });
-        }
+function enterCleanMode(e) {
+    e.stopPropagation();
+    document.body.classList.add('clean-screenshot');
+    alert("Tombol disembunyikan untuk screenshot! Ketuk layar di mana saja untuk memunculkan kembali.");
+}
 
-        function stopCustomAudio() {
-            audioEl.pause();
-            isPlaying = false;
-            document.getElementById('music-toggle').textContent = '🔇 Musik Natal: OFF';
-        }
+function exitCleanMode() {
+    if (document.body.classList.contains('clean-screenshot')) document.body.classList.remove('clean-screenshot');
+}
 
-        function toggleMusic() {
-            if (isPlaying) {
-                stopCustomAudio();
-            } else {
-                playCustomAudio();
-            }
-        }
+function playCustomAudio() {
+    audioEl.play().then(() => {
+        isPlaying = true;
+        document.getElementById('music-toggle').textContent = '🔊 Musik Natal: ON';
+    }).catch(() => {
+        isPlaying = false;
+        document.getElementById('music-toggle').textContent = '🔇 Putar Musik Natal';
+    });
+}
 
-        // Efek Salju Turun
-        function createSnowflake() {
-            const snow = document.createElement('div');
-            snow.classList.add('snowflake');
-            const icons = ['❄', '❅', '❆', '•'];
-            snow.innerHTML = icons[Math.floor(Math.random() * icons.length)];
-            snow.style.left = Math.random() * 100 + 'vw';
-            snow.style.animationDuration = (Math.random() * 3 + 3) + 's';
-            snow.style.opacity = Math.random() * 0.8 + 0.2;
-            snow.style.fontSize = (Math.random() * 14 + 10) + 'px';
-            document.body.appendChild(snow);
+function stopCustomAudio() {
+    audioEl.pause();
+    isPlaying = false;
+    document.getElementById('music-toggle').textContent = '🔇 Musik Natal: OFF';
+}
 
-            setTimeout(() => {
-                snow.remove();
-            }, 6000);
-        }
-        setInterval(createSnowflake, 160);
-    </script>
+function toggleMusic() {
+    if (isPlaying) stopCustomAudio();
+    else playCustomAudio();
+}
+
+setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.innerHTML = ['❄', '❅', '❆'][Math.floor(Math.random() * 3)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    s.style.opacity = Math.random() * .8 + .2;
+    s.style.fontSize = (Math.random() * 14 + 10) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 6000);
+}, 180);
+</script>
 </body>
 </html>

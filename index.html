@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Ucapan Natal LPK - Dari Viktor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0b1d13;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efek Salju */
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: white;
+            user-select: none;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* Tombol Musik Pojok Kanan */
+        .music-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            border: 2px solid #f8d568;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* TAMPILAN 1: LAYAR PILIHAN (DIBAGI 2) */
+        #selection-screen {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .top-banner {
+            background: #112a1c;
+            text-align: center;
+            padding: 15px 10px;
+            border-bottom: 2px solid #d4af37;
+            z-index: 10;
+        }
+
+        .top-banner h2 {
+            color: #f8d568;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .top-banner p {
+            font-size: 13px;
+            color: #e0e0e0;
+        }
+
+        .split-container {
+            display: flex;
+            flex: 1;
+            width: 100%;
+        }
+
+        .choice-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-card:hover {
+            flex: 1.08;
+        }
+
+        /* Kartu Merah (Cowok) */
+        .card-red {
+            background: radial-gradient(circle, #c0392b, #781910);
+            border-right: 2px solid #f8d568;
+        }
+
+        /* Kartu Hijau (Cewek) */
+        .card-green {
+            background: radial-gradient(circle, #1e8449, #0e4625);
+            border-left: 2px solid #f8d568;
+        }
+
+        .ornament-top {
+            font-size: 28px;
+            margin-bottom: 15px;
+            letter-spacing: 5px;
+        }
+
+        .character-icon {
+            font-size: 80px;
+            margin: 15px 0;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.4));
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .choice-card h3 {
+            font-size: 26px;
+            color: #f8d568;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .choice-card span {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.4);
+            margin-top: 10px;
+        }
+
+        /* MODAL PERINGATAN */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #1a2e22;
+            border: 2px solid #f8d568;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .modal-box h3 {
+            color: #ff6b6b;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .modal-box p {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-cancel {
+            background: #555;
+            color: white;
+        }
+
+        .btn-confirm {
+            background: #f8d568;
+            color: #111;
+        }
+
+        /* TAMPILAN 2: KARTU UCAPAN UTAMA */
+        #greeting-screen {
+            display: none;
+            min-height: 100vh;
+            padding: 30px 15px;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #greeting-screen.theme-red {
+            background: radial-gradient(circle at top, #b02a1e, #4a0d08);
+        }
+
+        #greeting-screen.theme-green {
+            background: radial-gradient(circle at top, #1b7a43, #082e18);
+        }
+
+        .greeting-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border: 2px solid #f8d568;
+            border-radius: 24px;
+            padding: 35px 25px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .decor-header {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .badge-gender {
+            display: inline-block;
+            background: #f8d568;
+            color: #111;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .greeting-card h1 {
+            color: #f8d568;
+            font-size: 28px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .message-body p {
+            font-size: 16px;
+            line-height: 1.65;
+            margin-bottom: 15px;
+            color: #f8f9fa;
+        }
+
+        .gift-box-note {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #f8d568;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .decor-bottom {
+            font-size: 30px;
+            margin: 15px 0;
+            letter-spacing: 8px;
+        }
+
+        .footer-credits {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-credits .main-credit {
+            font-size: 13px;
+            color: #e0e0e0;
+            margin-bottom: 5px;
+        }
+
+        .footer-credits .sub-credit {
+            font-size: 11px;
+            color: #ffd966;
+            font-style: italic;
+        }
+
+        /* Responsif untuk layar HP */
+        @media (max-width: 650px) {
+            .split-container {
+                flex-direction: column;
+            }
+            .card-red {
+                border-right: none;
+                border-bottom: 2px solid #f8d568;
+            }
+            .card-green {
+                border-left: none;
+                border-top: 2px solid #f8d568;
+            }
+            .character-icon {
+                font-size: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Kontrol Musik -->
+    <button id="music-toggle" class="music-btn" onclick="toggleMusic()">🔊 Jingle Natal: ON</button>
+
+    <!-- TAMPILAN 1: LAYAR PEMILIHAN -->
+    <div id="selection-screen">
+        <div class="top-banner">
+            <h2>🎄 Spesial Natal & Tahun Baru 🎅</h2>
+            <p>Silakan pilih kartu sesuai kategori Anda di bawah ini:</p>
+        </div>
+
+        <div class="split-container">
+            <!-- Kartu Merah untuk Cowok -->
+            <div class="choice-card card-red" onclick="confirmChoice('cowok')">
+                <div class="ornament-top">✨🎄🔔</div>
+                <div class="character-icon">🎅</div>
+                <h3>KARTU MERAH</h3>
+                <p>Khusus Cowok</p>
+                <span>Klik untuk membuka 🎁</span>
+            </div>
+
+            <!-- Kartu Hijau untuk Cewek -->
+            <div class="choice-card card-green" onclick="confirmChoice('cewek')">
+                <div class="ornament-top">❄️⛄🎀</div>
+                <div class="character-icon">🤶</div>
+                <h3>KARTU HIJAU</h3>
+                <p>Khusus Cewek</p>
+                <span>Klik untuk membuka 🎁</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PERINGATAN -->
+    <div id="warning-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>⚠️ Peringatan Penting!</h3>
+            <p id="warning-text">
+                Apakah Anda yakin memilih kartu ini? <br><br>
+                <b>Pilihan tidak dapat diganti lagi</b> setelah dibuka di perangkat ini!
+            </p>
+            <div class="modal-buttons">
+                <button class="btn btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn btn-confirm" onclick="proceedChoice()">Ya, Buka Kartu!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAMPILAN 2: KARTU UCAPAN -->
+    <div id="greeting-screen">
+        <div class="greeting-card">
+            <div class="decor-header">🎅🎄✨🎁⛄</div>
+            <div id="gender-label" class="badge-gender">Kartu Spesial</div>
+            
+            <h1>Selamat Hari Natal & Tahun Baru!</h1>
+            
+            <div class="message-body">
+                <p>
+                    Selamat sudah mengikuti <b>Ibadah Natal LPK</b> dengan penuh sukacita, dan selamat juga sudah menerima hadiah spesial ini! 🎉
+                </p>
+                
+                <div class="gift-box-note">
+                    <b>🎁 Catatan Hadiah:</b><br>
+                    Hadiah ini dipilih langsung oleh <b>Viktor</b>. Karena pembagiannya masih sistem <i>random</i> (acak) dan belum diketahui siapa yang bakal menerimanya, jadi hadiah ini sengaja dipilih agar siapapun yang dapat tetap bisa memakainya—tidak mahal, tapi lumayan berguna! 😊
+                </div>
+            </div>
+
+            <div class="decor-bottom">🔔🕯️🦌❄️🎄</div>
+
+            <div class="footer-credits">
+                <div class="main-credit">Situs web ini dibuat untuk ucapan selamat.</div>
+                <div class="sub-credit">...dan sedikit untuk memamerkan skill Viktor 😂😭😭🙏</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'viktor_natal_lpk_choice_v1';
+        let pendingChoice = null;
+
+        // Cek apakah perangkat ini sudah pernah memilih sebelumnya
+        window.onload = function() {
+            const savedChoice = localStorage.getItem(STORAGE_KEY);
+            if (savedChoice === 'cowok' || savedChoice === 'cewek') {
+                showGreeting(savedChoice, false);
+            }
+        };
+
+        // Tampilkan Pop-up Peringatan
+        function confirmChoice(gender) {
+            pendingChoice = gender;
+            const cardName = gender === 'cowok' ? 'KARTU MERAH (Cowok)' : 'KARTU HIJAU (Cewek)';
+            document.getElementById('warning-text').innerHTML = 
+                `Anda memilih <b>${cardName}</b>.<br><br>⚠️ <b>Peringatan:</b> Setelah dibuka, pilihan ini <b>tidak bisa diganti lagi</b> di perangkat Anda. Lanjutkan?`;
+            document.getElementById('warning-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('warning-modal').style.display = 'none';
+            pendingChoice = null;
+        }
+
+        // Simpan Pilihan & Masuk ke Kartu Ucapan
+        function proceedChoice() {
+            if (!pendingChoice) return;
+            localStorage.setItem(STORAGE_KEY, pendingChoice);
+            document.getElementById('warning-modal').style.display = 'none';
+            showGreeting(pendingChoice, true);
+        }
+
+        function showGreeting(gender, playAudioNow) {
+            document.getElementById('selection-screen').style.display = 'none';
+            const greetingScreen = document.getElementById('greeting-screen');
+            const genderLabel = document.getElementById('gender-label');
+
+            greetingScreen.style.display = 'flex';
+            document.getElementById('music-toggle').style.display = 'block';
+
+            if (gender === 'cowok') {
+                greetingScreen.classList.add('theme-red');
+                genderLabel.textContent = '🎅 Kartu Merah • Spesial Cowok';
+            } else {
+                greetingScreen.classList.add('theme-green');
+                genderLabel.textContent = '🤶 Kartu Hijau • Spesial Cewek';
+            }
+
+            if (playAudioNow) {
+                startJingleBells();
+            } else {
+                isPlaying = false;
+                document.getElementById('music-toggle').textContent = '🔇 Putar Jingle Natal';
+                document.body.addEventListener('click', function autoResume() {
+                    if (!isPlaying) startJingleBells();
+                    document.body.removeEventListener('click', autoResume);
+                }, { once: true });
+            }
+        }
+
+        // Efek Salju Turun
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            const icons = ['❄', '❅', '❆', '•'];
+            snow.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            snow.style.opacity = Math.random() * 0.8 + 0.2;
+            snow.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            document.body.appendChild(snow);
+
+            setTimeout(() => {
+                snow.remove();
+            }, 6000);
+        }
+        setInterval(createSnowflake, 160);
+
+        // ==========================================
+        // AUDIO JINGLE BELLS (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimer = null;
+
+        const notes = {
+            E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+        };
+
+        const jingleBellsMelody = [
+            ['E5', 0.25], ['E5', 0.25], ['E5', 0.5],
+            ['E5', 0.25], ['E5', 0.25], ['E5', 0.5],
+            ['E5', 0.25], ['G5', 0.25], ['C5', 0.35], ['D5', 0.15], ['E5', 0.8],
+            ['F5', 0.25], ['F5', 0.25], ['F5', 0.35], ['F5', 0.15],
+            ['F5', 0.25], ['E5', 0.25], ['E5', 0.25], ['E5', 0.12], ['E5', 0.12],
+            ['E5', 0.25], ['D5', 0.25], ['D5', 0.25], ['E5', 0.25], ['D5', 0.5], ['G5', 0.5],
+            ['E5', 0.25], ['E5', 0.25], ['E5', 0.5],
+            ['E5', 0.25], ['E5', 0.25], ['E5', 0.5],
+            ['E5', 0.25], ['G5', 0.25], ['C5', 0.35], ['D5', 0.15], ['E5', 0.8],
+            ['F5', 0.25], ['F5', 0.25], ['F5', 0.35], ['F5', 0.15],
+            ['F5', 0.25], ['E5', 0.25], ['E5', 0.25], ['E5', 0.12], ['E5', 0.12],
+            ['G5', 0.25], ['G5', 0.25], ['F5', 0.25], ['D5', 0.25], ['C5', 0.9]
+        ];
+
+        let noteIndex = 0;
+
+        function playTone(freq, duration) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration * 0.95);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playNextNote() {
+            if (!isPlaying) return;
+            const [note, beat] = jingleBellsMelody[noteIndex];
+            const durationSec = beat * 0.85;
+
+            playTone(notes[note], durationSec);
+
+            noteIndex = (noteIndex + 1) % jingleBellsMelody.length;
+            const pauseAfterLoop = noteIndex === 0 ? 1000 : 0;
+
+            melodyTimer = setTimeout(playNextNote, (durationSec * 1000) + pauseAfterLoop);
+        }
+
+        function startJingleBells() {
+            if (isPlaying) return;
+            isPlaying = true;
+            document.getElementById('music-toggle').textContent = '🔊 Jingle Natal: ON';
+            playNextNote();
+        }
+
+        function stopJingleBells() {
+            isPlaying = false;
+            clearTimeout(melodyTimer);
+            document.getElementById('music-toggle').textContent = '🔇 Jingle Natal: OFF';
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopJingleBells();
+            } else {
+                startJingleBells();
+            }
+        }
+    </script>
+</body>
+</html>
